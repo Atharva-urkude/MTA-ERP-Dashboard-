@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="burgundy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MTA ERP Dashboard</title>
+  <meta name="application-name" content="MTA ERP Dashboard" />
+  <meta name="description" content="Enterprise MTA ERP &amp; Aadhaar Payment Operations Dashboard for biometric transactions, UPI payments, POS billing, inventory management, and live field tracking." />
+  <meta name="keywords" content="MTA ERP Dashboard, AEPS, Aadhaar Payment, UPI Payment, POS Billing, Inventory Management, Field Operations, FinTech" />
+  <meta name="author" content="MTA ERP" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#6D001A" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="shortcut icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="./sitemap.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MTA ERP Dashboard" />
+  <meta property="og:title" content="MTA ERP Dashboard" />
+  <meta property="og:description" content="Command &amp; Aadhaar Payment Operations Portal with multi-palette filtering, UPI billing, inventory, and live location tracking." />
+  <meta property="og:image" content="./og-share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MTA ERP Dashboard" />
+  <meta name="twitter:description" content="Biometric payments, UPI, POS billing, inventory, and field operations in one dashboard." />
+  <meta name="twitter:image" content="./og-share.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MTA ERP Dashboard",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "image": "./og-share.png",
+    "description": "Multi-Tenant ERP & Aadhaar Payment Operations command dashboard."
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Behind-everything Solid Color-Patch Wallpaper + Theme Sweep -->
+  <div id="theme-bg-base" class="theme-bg-layer" aria-hidden="true">
+    <span class="bg-patch bp-1"></span>
+    <span class="bg-patch bp-2"></span>
+    <span class="bg-patch bp-3"></span>
+    <span class="bg-patch bp-4"></span>
+    <span class="bg-patch bp-5"></span>
+  </div>
+  <div id="theme-bg-sweep" class="theme-bg-layer" aria-hidden="true"></div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <div class="modal-card" id="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="modal-eyebrow">MTA ERP</span>
+          <h2 class="modal-title" id="modal-title">Details</h2>
+        </div>
+        <button type="button" class="glass-icon-btn" data-action="close-modal" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LOGIN VIEW (Clean, Minimal Centered Card)
+       ========================================================= -->
+  <section id="login-view" class="login-view" aria-label="Sign in to MTA ERP AEPS Dashboard">
+    <div class="login-topbar">
+      <div class="brand-lockup">
+        <!-- Crimson Red "A" Brand Logo (Transparent border) -->
+        <span class="brand-star" id="login-brand-logo" data-logo-slot="true" aria-label="MTA ERP Brand Logo">
+          <img src="./logo-a.svg" alt="MTA ERP A Logo" class="brand-a-svg" />
+        </span>
+        <div>
+          <div class="brand-name">MTA ERP</div>
+          <div class="brand-sub">Command Portal</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" class="glass-icon-btn sound-icon-btn" id="login-sound-toggle" data-action="toggle-sound" aria-pressed="true" aria-label="Toggle sound" title="Toggle click sound"></button>
+        <button type="button" class="daynight-toggle" id="login-theme-toggle" data-action="toggle-theme" role="switch" aria-checked="false" aria-label="Toggle Day or Night mode" title="Switch Day / Night mode">
+          <span class="dn-mesh-knob" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="login-center-wrap">
+      <div class="login-card glass-surface pop-zoom-in">
+        <div class="login-card-head">
+          <h1>Sign in</h1>
+          <p>Sign in to continue.</p>
+        </div>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div class="field-group">
+            <label for="login-role-select">Role</label>
+            <select id="login-role-select" class="glass-select" aria-label="Select RBAC Role"></select>
+          </div>
+
+          <div class="field-group">
+            <label for="login-username">User ID / Email</label>
+            <div class="glass-input-wrap">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input id="login-username" name="username" type="text" autocomplete="username" placeholder="e.g. a.urkude@mtaerp.in" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="login-password">Password</label>
+            <div class="glass-input-wrap">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••" required />
+              <button type="button" class="pw-check-mini" id="login-pw-check-btn" data-action="check-login-password" title="Check / Verify Password">Check</button>
+              <button type="button" class="pw-eye-btn" id="login-pw-toggle" data-action="toggle-password" aria-label="Show password" aria-pressed="false" title="Show / hide password">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="pw-check-status hidden" id="login-pw-check-status"></div>
+          </div>
+
+          <div class="login-aux-links">
+            <button type="button" class="aux-link-btn" data-action="open-recovery" data-mode="password">Forgot Password?</button>
+            <button type="button" class="aux-link-btn" data-action="open-recovery" data-mode="username">Forgot Username?</button>
+          </div>
+
+          <div class="login-error hidden" id="login-error" role="alert"></div>
+
+          <div class="login-actions">
+            <button type="submit" class="glass-btn glass-btn-primary btn-lg btn-block" id="login-submit-btn">
+              <span>Sign in</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Forgot Password (Email Login / OTP + Password & Recheck) & Forgot Username Panel -->
+        <div id="recovery-panel" class="recovery-panel hidden">
+          <div class="rec-header-row">
+            <div class="rec-tabs" role="tablist">
+              <button type="button" class="rec-tab active" id="rec-tab-password" data-action="switch-recovery-tab" data-mode="password">Forgot Password</button>
+              <button type="button" class="rec-tab" id="rec-tab-username" data-action="switch-recovery-tab" data-mode="username">Forgot Username</button>
+            </div>
+            <button type="button" class="aux-link-btn" data-action="close-recovery">&larr; Back</button>
+          </div>
+
+          <!-- Forgot Password Flow -->
+          <div id="rec-password-pane" class="rec-pane">
+            <div class="field-group">
+              <label for="rec-email">Registered Email</label>
+              <div class="glass-input-wrap">
+                <input id="rec-email" type="email" placeholder="e.g. a.urkude@mtaerp.in" />
+              </div>
+            </div>
+            <div class="rec-btn-row">
+              <button type="button" class="glass-btn glass-btn-neutral btn-sm" data-action="email-direct-login" data-source="password">Login via Email</button>
+              <button type="button" class="glass-btn glass-btn-primary btn-sm" data-action="send-email-otp">Send Email OTP</button>
+            </div>
+            <div class="pw-check-status hidden" id="rec-otp-hint"></div>
+
+            <div id="rec-otp-stage" class="rec-stage hidden">
+              <div class="field-group">
+                <label for="rec-otp">6-Digit Email OTP</label>
+                <div class="glass-input-wrap">
+                  <input id="rec-otp" class="mono" type="text" maxlength="6" placeholder="Enter OTP" />
+                  <button type="button" class="pw-check-mini" data-action="verify-email-otp">Verify</button>
+                </div>
+              </div>
+
+              <div id="rec-reset-fields" class="rec-stage hidden">
+                <div class="field-group">
+                  <label for="rec-new-pw">New Password</label>
+                  <div class="glass-input-wrap">
+                    <input id="rec-new-pw" type="password" placeholder="Enter new password" />
+                    <button type="button" class="pw-eye-btn" data-action="toggle-field-pw" data-target="rec-new-pw" aria-label="Show new password">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="rec-confirm-pw">Recheck Password</label>
+                  <div class="glass-input-wrap">
+                    <input id="rec-confirm-pw" type="password" placeholder="Re-enter password to verify" />
+                    <button type="button" class="pw-eye-btn" data-action="toggle-field-pw" data-target="rec-confirm-pw" aria-label="Show recheck password">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                  <div class="pw-check-status" id="rec-pw-match-msg">Enter and recheck password above.</div>
+                </div>
+                <button type="button" class="glass-btn glass-btn-primary btn-block btn-sm" data-action="save-reset-password">Update Password &amp; Sign In</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Forgot Username Flow -->
+          <div id="rec-username-pane" class="rec-pane hidden">
+            <div class="field-group">
+              <label for="rec-find-email">Registered Email</label>
+              <div class="glass-input-wrap">
+                <input id="rec-find-email" type="email" placeholder="e.g. a.urkude@mtaerp.in" />
+              </div>
+            </div>
+            <div class="rec-btn-row">
+              <button type="button" class="glass-btn glass-btn-primary btn-sm" data-action="lookup-username">Find Username</button>
+              <button type="button" class="glass-btn glass-btn-neutral btn-sm" data-action="email-direct-login" data-source="username">Login via Email</button>
+            </div>
+            <div class="pw-check-status hidden" id="rec-username-result"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       AUTHENTICATED APPLICATION (Session Bar + Bento Shell)
+       ========================================================= -->
+  <div id="app-wrapper" class="app-wrapper hidden">
+    <!-- Top Full-Width Apply Filters Bar (Default + Dark Base Modes & Arrow for 20 Color Themes) -->
+    <div class="palette-filter-capsule glass-surface" id="palette-filter-bar" role="group" aria-label="Apply color theme filters">
+      <div class="pf-header-row">
+        <div class="pf-base-switch" role="group" aria-label="Base theme mode">
+          <button type="button" class="pf-base-btn active" id="pf-mode-default" data-action="set-base-theme" data-mode="light">Default</button>
+          <button type="button" class="pf-base-btn" id="pf-mode-dark" data-action="set-base-theme" data-mode="dark">Dark</button>
+        </div>
+
+        <div class="pf-title-group">
+          <span class="pf-title">Apply Filters</span>
+          <span class="pf-active-chip" id="palette-active-label">Burgundy &bull; 1/20</span>
+        </div>
+
+        <div class="pf-arrow-controls">
+          <button type="button" class="pf-arrow-btn" data-action="cycle-palette" data-dir="-1" aria-label="Previous color theme" title="Previous theme">&#9664;</button>
+          <button type="button" class="pf-arrow-btn" data-action="cycle-palette" data-dir="1" aria-label="Next color theme" title="Next theme">&#9654;</button>
+          <button type="button" class="pf-expand-btn" id="palette-expand-btn" data-action="toggle-palette-drawer" aria-expanded="false" aria-controls="palette-drawer-grid">
+            <span>20 Themes</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="pf-slider-track">
+        <div class="pf-neon-halo" id="palette-neon-halo" aria-hidden="true"></div>
+        <div class="pf-slider-fill" id="palette-slider-fill"></div>
+        <input type="range" id="palette-slider" class="pf-range-input" min="0" max="19" step="1" value="0" aria-label="Slide across 20 color themes" />
+      </div>
+      <div class="pf-neon-floor-wrap" aria-hidden="true">
+        <div class="pf-neon-floor" id="palette-neon-floor"></div>
+      </div>
+
+      <div class="pf-drawer-grid hidden" id="palette-drawer-grid" role="listbox" aria-label="20 Color Themes"></div>
+    </div>
+
+    <!-- Dashboard Shell -->
+    <main id="dashboard-shell" class="dashboard-shell glass-frame">
+      <!-- Unified Dynamic Left-Edge Notch Sidebar (User Avatar/Name, Nav Links, Sound, Mode Switch, Notifications, Logout) -->
+      <aside id="sidebar" class="sidebar-dock" aria-label="Dashboard navigation and controls">
+        <svg class="edge-fillet edge-fillet-top" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M0 0 L0 24 L24 24 C10 24 0 14 0 0 Z" fill="#000000"/></svg>
+        <div class="sidebar-pill-track">
+          <div class="mobile-edge-pill" id="mobile-edge-pill">OVERVIEW</div>
+
+          <!-- User Profile Avatar + Name + Role/ID (Moved from Top Navbar) -->
+          <div class="notch-user-badge" id="notch-user-badge" data-nav="profile" role="button" tabindex="0" title="View profile">
+            <span class="session-avatar-btn notch-avatar-wrap">
+              <span class="avatar-ring" id="session-avatar-initials">AU</span>
+              <span class="online-dot"></span>
+            </span>
+            <div class="notch-user-text">
+              <strong id="session-user-name">Atharva Urkude</strong>
+              <span id="notch-user-role">Super Admin</span>
+              <small id="notch-user-id">ID: USR-1001</small>
+            </div>
+          </div>
+
+          <nav class="sidebar-nav" id="sidebar-nav" aria-label="Dashboard Modules">
+            <!-- Populated by JS based on RBAC permissions -->
+          </nav>
+
+          <!-- Global Controls Row inside Sidebar (Sound, Day/Night Mode Switch, Notifications) -->
+          <div class="notch-controls-row" aria-label="Audio, mode and notifications">
+            <button type="button" class="glass-icon-btn sound-icon-btn notch-ctrl-btn" id="app-sound-btn" data-action="toggle-sound" aria-pressed="true" aria-label="Toggle sound" title="Mute / Unmute click sound"></button>
+
+            <button type="button" class="daynight-toggle" id="app-theme-btn" data-action="toggle-theme" role="switch" aria-checked="false" aria-label="Toggle Day or Night mode" title="Switch Day / Night mode">
+              <span class="dn-mesh-knob" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="glass-icon-btn notif-btn notch-ctrl-btn" id="notif-trigger" data-action="open-notifications" aria-label="Open notifications" title="Notifications">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-badge" id="notif-count">4</span>
+            </button>
+          </div>
+
+          <div class="sidebar-bottom-group">
+            <button type="button" class="nav-icon-btn sidebar-logout-btn" data-action="logout" aria-label="Logout" title="Logout">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span class="nav-label">Logout</span>
+            </button>
+          </div>
+        </div>
+        <svg class="edge-fillet edge-fillet-bot" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M0 24 L0 0 L24 0 C10 0 0 10 0 24 Z" fill="#000000"/></svg>
+      </aside>
+
+      <!-- Inner Sectioned Navigation Panel (matches reference image middle panel) -->
+      <aside id="sidebar-drawer" class="sidebar-drawer" aria-label="Workspace sections">
+        <div class="drawer-user-row" data-nav="profile" role="button" tabindex="0">
+          <div class="drawer-user-info">
+            <strong id="drawer-user-name">Super Admin</strong>
+            <small id="drawer-user-email">ID: USR-1001</small>
+          </div>
+        </div>
+        <div id="drawer-sections" class="drawer-sections"></div>
+        <button type="button" class="drawer-logout-btn" data-action="logout">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+      </aside>
+
+      <!-- Main Stage Content Area -->
+      <section class="stage-area" aria-live="polite">
+        <!-- Clean Top Utility Bar inside Stage (Breadcrumb + Search Aadhaar) -->
+        <div class="stage-topbar">
+          <div class="stage-heading-wrap">
+            <div class="breadcrumb" id="stage-breadcrumb">MTA ERP / Overview</div>
+            <h2 class="stage-title" id="stage-title">Command Overview</h2>
+          </div>
+
+          <div class="stage-tools">
+            <!-- Search Bar with instant Aadhaar & quick recommendations -->
+            <div class="glass-search-wrap">
+              <input type="search" id="global-search" class="glass-search-input" placeholder="Search Aadhaar..." autocomplete="off" aria-label="Search Aadhaar" />
+              <button type="button" class="search-clear-btn hidden" id="search-clear-btn" data-action="clear-search" aria-label="Clear search">&times;</button>
+              <span class="search-cap-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4-4"/></svg>
+              </span>
+              <div class="search-results-popover glass-surface hidden" id="search-results-popover"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic View Container -->
+        <div id="stage-content" class="stage-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="./sound.js"></script>
+  <script defer src="./media.js"></script>
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
